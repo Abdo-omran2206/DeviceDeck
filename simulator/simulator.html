@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeviceDeck — Responsive Mobile Simulator</title>
+  <link rel="stylesheet" href="simulator.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+  <div id="sim-app">
+    
+    <!-- ─── TOP HEADER TOOLBAR ─── -->
+    <header id="sim-header">
+      <div class="sim-header-left">
+        <div class="sim-brand">
+          <img src="../icons/icon48.png" width="26" height="26" class="sim-brand-icon-img" alt="DeviceDeck Logo" />
+          <span class="sim-brand-title">DeviceDeck Ultra</span>
+          <span class="sim-badge">v3.0</span>
+        </div>
+
+        <div class="sim-device-quick-select">
+          <button id="btn-device-drawer" class="sim-btn-select" title="Choose device (Cmd/Ctrl+K)">
+            <span id="active-device-icon">📱</span>
+            <span id="active-device-name">iPhone 15 Pro</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="sim-resolution-badge">
+          <span id="lbl-resolution">393 × 852</span>
+          <span class="sim-res-sub" id="lbl-dpr">3x</span>
+        </div>
+
+        <div class="sim-ua-badge" id="sim-ua-badge" title="Active User-Agent header override">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span id="lbl-ua">UA: Mobile</span>
+        </div>
+      </div>
+
+      <!-- Center URL Bar -->
+      <div class="sim-header-center">
+        <form id="url-form">
+          <div class="sim-url-bar">
+            <svg class="url-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="url" id="url-input" placeholder="Enter website URL (e.g. https://example.com)" spellcheck="false" autocomplete="off" />
+            <button type="button" id="btn-refresh-iframe" class="sim-icon-btn" title="Reload iframe">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right quick actions -->
+      <div class="sim-header-right">
+        <div class="sim-zoom-control">
+          <button id="btn-zoom-out" class="sim-icon-btn-sm" title="Zoom out">-</button>
+          <span id="lbl-zoom">100%</span>
+          <button id="btn-zoom-in" class="sim-icon-btn-sm" title="Zoom in">+</button>
+          <button id="btn-zoom-fit" class="sim-btn-ghost-sm">Fit Window</button>
+        </div>
+
+        <button id="btn-rotate" class="sim-btn-action" title="Rotate device (Landscape/Portrait)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Rotate
+        </button>
+
+        <button id="btn-close-sim" class="sim-btn-close" title="Close simulator tab">
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── MAIN WORKSPACE STAGE ─── -->
+    <main id="sim-stage">
+      <div id="sim-canvas">
+        
+        <!-- DEVICE CONTAINER WRAPPER -->
+        <div id="device-wrapper" class="cat-mobile frame-style-realistic frame-os-ios orientation-portrait">
+          
+          <!-- Laptop Top Lid / Phone / Tablet Body Shell -->
+          <div id="device-frame" class="device-body">
+            
+            <!-- Side physical buttons (Phones only) -->
+            <div class="btn-side btn-volume-up"></div>
+            <div class="btn-side btn-volume-down"></div>
+            <div class="btn-side btn-power"></div>
+            
+            <!-- Screen glass bezel -->
+            <div class="device-screen-bezel">
+              
+              <!-- Camera Cutout (Dynamic Island / Notch / Punch Hole / Webcam) -->
+              <div id="device-cutout" class="cutout-dynamic-island">
+                <div class="cutout-camera"></div>
+                <div class="cutout-sensor"></div>
+              </div>
+
+              <!-- Top Mobile Status Bar Overlay -->
+              <div id="device-status-bar">
+                <span class="status-time" id="status-clock">11:36 AM</span>
+                <div class="status-icons">
+                  <svg class="icon-signal" width="14" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2L2 22z"/></svg>
+                  <svg class="icon-wifi" width="14" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.15a7 7 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <div class="icon-battery">
+                    <div class="battery-level" style="width: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Viewport iframe container -->
+              <div id="device-viewport">
+                <iframe id="sim-iframe" src="about:blank" allow="fullscreen; geolocation; microphone; camera" sandbox="allow-forms allow-modals allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
+              </div>
+
+              <!-- Bottom Browser Navigation Bar (Phones only) -->
+              <div id="device-browser-bar" class="browser-bar-visible">
+                <div class="browser-nav-actions">
+                  <button id="btn-mb-back" title="Back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button id="btn-mb-forward" title="Forward"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+                <div class="browser-url-pill">
+                  <span class="pill-font-size">Aa</span>
+                  <span id="mb-url-text" class="pill-url">example.com</span>
+                  <button id="btn-mb-reload" title="Reload"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg></button>
+                </div>
+                <div class="browser-tab-actions">
+                  <button id="btn-mb-tabs" title="Tabs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
+                </div>
+              </div>
+
+              <!-- Bottom Home Indicator Bar (Phones only) -->
+              <div id="device-home-indicator"></div>
+
+            </div>
+
+            <!-- Laptop Base Chassis & Notch Hinge (Laptops only) -->
+            <div class="laptop-base-chassis">
+              <div class="laptop-notch-indent"></div>
+            </div>
+
+            <!-- Desktop Monitor Chin & Stand Neck (Desktops only) -->
+            <div class="desktop-chin-bar">
+              <div class="desktop-logo-dot"></div>
+            </div>
+            <div class="desktop-stand-neck">
+              <div class="desktop-stand-base"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ─── RIGHT VERTICAL ICON TOOLBAR ─── -->
+    <aside id="sim-sidebar">
+      <button class="sim-tool-btn" id="tool-drawer" title="Devices Catalog (Cmd/Ctrl+K)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span class="tool-tip">Devices</span>
+      </button>
+
+      <button class="sim-tool-btn" id="tool-rotate" title="Rotate Orientation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span class="tool-tip">Rotate</span>
+      </button>
+
+      <button class="sim-tool-btn" id="tool-frame-style" title="Toggle Mockup Frame Style (Realistic / Minimal / Flat)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="tool-tip">Frame Style</span>
+      </button>
+
+      <button class="sim-tool-btn" id="tool-browser-bar" title="Toggle Mobile Safari/Chrome Bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><path d="M8 6h.01M12 6h.01M16 6h.01"/></svg>
+        <span class="tool-tip">Nav Bar</span>
+      </button>
+
+      <div class="sim-tool-divider"></div>
+
+      <button class="sim-tool-btn" id="tool-custom-size" title="Custom W × H Dimensions">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3H3v18h18V3zM9 9h6v6H9V9z"/></svg>
+        <span class="tool-tip">Custom Size</span>
+      </button>
+
+      <button class="sim-tool-btn" id="tool-screenshot" title="Capture Device Screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span class="tool-tip">Screenshot</span>
+      </button>
+
+      <button class="sim-tool-btn" id="tool-theme-bg" title="Toggle Stage Background (Dark/Light/Grid)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="tool-tip">Canvas BG</span>
+      </button>
+
+      <div class="sim-tool-divider"></div>
+
+      <button class="sim-tool-btn" id="tool-fullscreen" title="Full Screen Stage">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span class="tool-tip">Fullscreen</span>
+      </button>
+    </aside>
+
+    <!-- ─── DEVICE SELECTION DRAWER MODAL ─── -->
+    <div id="sim-drawer-overlay" class="drawer-hidden">
+      <div id="sim-drawer">
+        <div class="drawer-header">
+          <div class="drawer-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Choose Device
+          </div>
+          <button id="btn-close-drawer" class="drawer-close-btn">✕</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="drawer-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="drawer-search-input" placeholder="Search iPhone, Galaxy, Redmi, Infinix, Huawei..." autocomplete="off" spellcheck="false" />
+          <button id="drawer-search-clear" class="search-clear-btn">✕</button>
+        </div>
+
+        <!-- Brand Tabs -->
+        <div class="drawer-brand-tabs" id="drawer-brands">
+          <!-- Populated dynamically via devices.js -->
+        </div>
+
+        <!-- Devices Grid -->
+        <div class="drawer-content" id="drawer-devices-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CUSTOM DIMENSIONS MODAL ─── -->
+    <div id="custom-modal-overlay" class="modal-hidden">
+      <div class="sim-modal">
+        <div class="modal-header">
+          <h3>Custom Screen Resolution</h3>
+          <button id="btn-close-custom-modal" class="drawer-close-btn">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="custom-inputs-row">
+            <div class="input-group">
+              <label>Width (px)</label>
+              <input type="number" id="custom-w" min="200" max="4000" value="393" />
+            </div>
+            <span class="input-sep">×</span>
+            <div class="input-group">
+              <label>Height (px)</label>
+              <input type="number" id="custom-h" min="200" max="4000" value="852" />
+            </div>
+          </div>
+          <div class="input-group" style="margin-top: 12px;">
+            <label>Device Pixel Ratio (DPR)</label>
+            <select id="custom-dpr">
+              <option value="1">1x (Standard)</option>
+              <option value="2">2x (Retina)</option>
+              <option value="3" selected>3x (Super Retina HD)</option>
+              <option value="3.5">3.5x (Ultra HD)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-apply-custom" class="btn-primary">Apply Resolution</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="devices.js"></script>
+  <script src="simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeviceDeck Extension</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="popup-app">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="../icons/icon48.png" width="26" height="26" style="border-radius: 6px;" alt="DeviceDeck Logo" />
+        <span class="brand-name">DeviceDeck Ultra</span>
+      </div>
+      <span class="brand-ver">v3.0</span>
+    </header>
+
+    <main class="popup-content">
+      <div class="active-tab-card">
+        <div class="card-label">Active Website</div>
+        <div class="card-url" id="active-url">https://example.com</div>
+      </div>
+
+      <button id="btn-launch-sim" class="btn-launch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Launch Fullscreen Simulator
+      </button>
+
+      <div class="shortcut-banner">
+        <span>Shortcut:</span> <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>
+      </div>
+
+      <div class="brands-supported-grid">
+        <span class="brand-chip">🍎 iPhone</span>
+        <span class="brand-chip">🌌 Samsung</span>
+        <span class="brand-chip">🍊 Xiaomi</span>
+        <span class="brand-chip">⚡ Infinix</span>
+        <span class="brand-chip">🌸 Huawei</span>
+        <span class="brand-chip">🔍 Pixel</span>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

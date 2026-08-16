@@ -1,0 +1,642 @@
+/* ==========================================================================
+   toolbar.css — DeviceDeck Injected Styles
+   All selectors are namespaced with #devicedeck-root or #dd- to avoid
+   clashing with host-page styles. !important is used selectively to
+   override high-specificity host-page rules.
+   ========================================================================== */
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────────── */
+#devicedeck-root {
+  --dd-bg: rgba(13, 14, 20, 0.92);
+  --dd-bg-solid: #0d0e14;
+  --dd-surface: rgba(255, 255, 255, 0.04);
+  --dd-surface-hover: rgba(255, 255, 255, 0.08);
+  --dd-border: rgba(255, 255, 255, 0.09);
+  --dd-border-active: rgba(99, 179, 237, 0.5);
+  --dd-text: #e8eaf0;
+  --dd-text-muted: rgba(232, 234, 240, 0.45);
+  --dd-accent: #63b3ed;
+  --dd-accent-glow: rgba(99, 179, 237, 0.18);
+  --dd-danger: #fc8181;
+  --dd-success: #68d391;
+  --dd-fav: #f6e05e;
+  --dd-radius: 12px;
+  --dd-radius-sm: 7px;
+  --dd-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --dd-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.06);
+  --dd-panel-w: 290px;
+  --dd-panel-h: 520px;
+
+  /* Reset everything inside the root */
+  all: initial !important;
+  display: block !important;
+  position: fixed !important;
+  z-index: 2147483647 !important; /* Max z-index */
+  top: 20px !important;
+  right: 20px !important;
+  font-family: var(--dd-font) !important;
+  box-sizing: border-box !important;
+}
+
+#devicedeck-root *,
+#devicedeck-root *::before,
+#devicedeck-root *::after {
+  all: revert;
+  box-sizing: border-box !important;
+  font-family: var(--dd-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Toggle Button ─────────────────────────────────────────────────────────── */
+#dd-toggle-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 8px 14px !important;
+  background: var(--dd-bg) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: 40px !important;
+  color: var(--dd-text) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+}
+
+#dd-toggle-btn:hover {
+  background: rgba(99, 179, 237, 0.15) !important;
+  border-color: var(--dd-accent) !important;
+  color: var(--dd-accent) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 1px var(--dd-accent), 0 0 20px var(--dd-accent-glow) !important;
+}
+
+#dd-toggle-btn svg {
+  flex-shrink: 0 !important;
+}
+
+/* ─── Main Panel ─────────────────────────────────────────────────────────────── */
+#dd-panel {
+  display: none !important;
+  flex-direction: column !important;
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  width: var(--dd-panel-w) !important;
+  max-height: var(--dd-panel-h) !important;
+  background: var(--dd-bg) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: var(--dd-radius) !important;
+  box-shadow: var(--dd-shadow) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  overflow: hidden !important;
+  animation: dd-fadeIn 0.2s ease !important;
+}
+
+#dd-panel.dd-visible {
+  display: flex !important;
+}
+
+@keyframes dd-fadeIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+#dd-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 14px 10px !important;
+  border-bottom: 1px solid var(--dd-border) !important;
+  cursor: grab !important;
+  user-select: none !important;
+  flex-shrink: 0 !important;
+}
+
+#dd-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: var(--dd-text) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+
+#dd-close-btn {
+  background: none !important;
+  border: none !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  transition: all 0.15s !important;
+  line-height: 1 !important;
+}
+
+#dd-close-btn:hover {
+  color: var(--dd-danger) !important;
+  background: rgba(252, 129, 129, 0.1) !important;
+}
+
+/* ─── Search ──────────────────────────────────────────────────────────────────── */
+#dd-search-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 10px 10px 8px !important;
+  padding: 7px 10px !important;
+  background: var(--dd-surface) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: var(--dd-radius-sm) !important;
+  transition: border-color 0.15s !important;
+  flex-shrink: 0 !important;
+}
+
+#dd-search-wrap:focus-within {
+  border-color: var(--dd-border-active) !important;
+  background: var(--dd-accent-glow) !important;
+}
+
+.dd-search-icon {
+  flex-shrink: 0 !important;
+  color: var(--dd-text-muted) !important;
+}
+
+#dd-search {
+  flex: 1 !important;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--dd-text) !important;
+  font-size: 12.5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#dd-search::placeholder {
+  color: var(--dd-text-muted) !important;
+}
+
+#dd-search-clear {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: none !important;
+  border: none !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  transition: all 0.15s !important;
+}
+
+#dd-search-clear:hover {
+  color: var(--dd-danger) !important;
+  background: rgba(252, 129, 129, 0.12) !important;
+}
+
+/* ─── Category Tabs ───────────────────────────────────────────────────────────── */
+#dd-categories {
+  display: flex !important;
+  gap: 4px !important;
+  padding: 0 10px 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  flex-shrink: 0 !important;
+}
+
+#dd-categories::-webkit-scrollbar { display: none !important; }
+
+.dd-cat-tab {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px 9px !important;
+  background: var(--dd-surface) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: 20px !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.15s !important;
+}
+
+.dd-cat-tab:hover {
+  color: var(--dd-text) !important;
+  background: var(--dd-surface-hover) !important;
+}
+
+.dd-cat-tab.dd-cat-active {
+  background: var(--dd-accent-glow) !important;
+  border-color: var(--dd-accent) !important;
+  color: var(--dd-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Device List ─────────────────────────────────────────────────────────────── */
+#dd-device-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255,255,255,0.1) transparent !important;
+  padding: 0 6px !important;
+}
+
+#dd-device-list::-webkit-scrollbar {
+  width: 4px !important;
+}
+#dd-device-list::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+#dd-device-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12) !important;
+  border-radius: 4px !important;
+}
+
+.dd-group {
+  margin-bottom: 4px !important;
+}
+
+.dd-group-label {
+  padding: 6px 8px 4px !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  position: sticky !important;
+  top: 0 !important;
+  background: var(--dd-bg) !important;
+  z-index: 1 !important;
+}
+
+.dd-device-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 7px 8px !important;
+  border-radius: var(--dd-radius-sm) !important;
+  cursor: pointer !important;
+  transition: background 0.12s ease !important;
+  gap: 8px !important;
+  margin-bottom: 1px !important;
+}
+
+.dd-device-item:hover {
+  background: var(--dd-surface-hover) !important;
+}
+
+.dd-device-item.dd-device-active {
+  background: var(--dd-accent-glow) !important;
+  border: 1px solid rgba(99, 179, 237, 0.3) !important;
+}
+
+.dd-device-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.dd-device-name {
+  color: var(--dd-text) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.3 !important;
+}
+
+.dd-device-item.dd-device-active .dd-device-name {
+  color: var(--dd-accent) !important;
+  font-weight: 600 !important;
+}
+
+.dd-device-dims {
+  color: var(--dd-text-muted) !important;
+  font-size: 10.5px !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1 !important;
+}
+
+.dd-fav-icon {
+  background: none !important;
+  border: none !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  padding: 3px 4px !important;
+  border-radius: 4px !important;
+  transition: all 0.15s !important;
+  flex-shrink: 0 !important;
+  line-height: 1 !important;
+  opacity: 0 !important;
+}
+
+.dd-device-item:hover .dd-fav-icon,
+.dd-fav-icon.dd-fav-on {
+  opacity: 1 !important;
+}
+
+.dd-fav-icon.dd-fav-on {
+  color: var(--dd-fav) !important;
+}
+
+.dd-fav-icon:hover {
+  color: var(--dd-fav) !important;
+  background: rgba(246, 224, 94, 0.1) !important;
+}
+
+.dd-empty {
+  padding: 24px !important;
+  text-align: center !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 12px !important;
+}
+
+/* ─── Controls ──────────────────────────────────────────────────────────────── */
+#dd-controls {
+  flex-shrink: 0 !important;
+  border-top: 1px solid var(--dd-border) !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Dimension inputs */
+#dd-dimensions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.dd-dim-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex: 1 !important;
+  background: var(--dd-surface) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: var(--dd-radius-sm) !important;
+  padding: 5px 8px !important;
+  transition: border-color 0.15s !important;
+}
+
+.dd-dim-group:focus-within {
+  border-color: var(--dd-border-active) !important;
+}
+
+.dd-dim-group label {
+  color: var(--dd-text-muted) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  flex-shrink: 0 !important;
+}
+
+.dd-dim-group input[type="number"] {
+  flex: 1 !important;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--dd-text) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.dd-dim-group input[type="number"]::-webkit-inner-spin-button,
+.dd-dim-group input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.dd-dim-sep {
+  color: var(--dd-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 300 !important;
+  flex-shrink: 0 !important;
+}
+
+#dd-apply-custom {
+  flex-shrink: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: var(--dd-accent-glow) !important;
+  border: 1px solid var(--dd-border-active) !important;
+  border-radius: var(--dd-radius-sm) !important;
+  color: var(--dd-accent) !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s !important;
+}
+
+#dd-apply-custom:hover {
+  background: var(--dd-accent) !important;
+  color: #0d0e14 !important;
+}
+
+/* Zoom row */
+#dd-zoom-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--dd-text-muted) !important;
+}
+
+#dd-zoom-label {
+  color: var(--dd-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  min-width: 38px !important;
+  text-align: right !important;
+}
+
+#dd-zoom-slider {
+  flex: 1 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 3px !important;
+  background: var(--dd-surface-hover) !important;
+  border-radius: 99px !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+#dd-zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  background: var(--dd-accent) !important;
+  cursor: pointer !important;
+  border: 2px solid var(--dd-bg-solid) !important;
+  box-shadow: 0 0 6px var(--dd-accent-glow) !important;
+  transition: transform 0.15s !important;
+}
+
+#dd-zoom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2) !important;
+}
+
+/* Action buttons row */
+#dd-actions {
+  display: flex !important;
+  gap: 6px !important;
+}
+
+.dd-action-btn {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 6px 4px !important;
+  background: var(--dd-surface) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: var(--dd-radius-sm) !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+  white-space: nowrap !important;
+}
+
+.dd-action-btn:hover {
+  background: var(--dd-surface-hover) !important;
+  color: var(--dd-text) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+}
+
+.dd-action-btn.dd-btn-active {
+  background: var(--dd-accent-glow) !important;
+  border-color: var(--dd-border-active) !important;
+  color: var(--dd-accent) !important;
+}
+
+.dd-action-danger:hover {
+  background: rgba(252, 129, 129, 0.1) !important;
+  border-color: rgba(252, 129, 129, 0.4) !important;
+  color: var(--dd-danger) !important;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+#dd-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 12px !important;
+  border-top: 1px solid var(--dd-border) !important;
+  flex-shrink: 0 !important;
+}
+
+#dd-active-label {
+  color: var(--dd-text-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 170px !important;
+}
+
+#dd-device-frame-toggle {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: var(--dd-text-muted) !important;
+  font-size: 10.5px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+}
+
+#dd-frame-check {
+  accent-color: var(--dd-accent) !important;
+  cursor: pointer !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* ─── Iframe Container (the simulated device viewport) ────────────────────── */
+#dd-iframe-container {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483640 !important;
+  overflow: auto !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding-top: 50px !important;
+  padding-bottom: 50px !important;
+  background: #0a0b10 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(99, 179, 237, 0.04) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px) !important;
+}
+
+/* Device frame container */
+#dd-device-frame {
+  flex-shrink: 0 !important;
+  position: relative !important;
+  background: #fff !important;
+  overflow: hidden !important;
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 30px 80px rgba(0,0,0,0.7),
+    0 60px 120px rgba(0,0,0,0.4) !important;
+  border-radius: 4px !important;
+}
+
+/* Optional device frame styling */
+#dd-device-frame.dd-frame-active {
+  border-radius: 24px !important;
+  box-shadow:
+    0 0 0 12px #1a1b21,
+    0 0 0 13px rgba(255,255,255,0.06),
+    0 0 0 16px #111217,
+    0 30px 80px rgba(0,0,0,0.8),
+    0 60px 120px rgba(0,0,0,0.5) !important;
+}
+
+/* The actual iframe */
+#dd-preview-iframe {
+  display: block !important;
+  border: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #fff !important;
+}
